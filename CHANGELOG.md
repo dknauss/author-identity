@@ -45,7 +45,7 @@ First stable release of Byline Feed. It includes everything shipped in the relea
 
 ### Changed
 
-- `byline-feed` verified against WordPress 7.2 Beta 1 (`7.2-beta1-64674`): PHPUnit and the Playwright E2E suite pass, and the editor panels render and save in 7.2's new DataForm post sidebar. The `Tested up to: 7.2` bump waits for 7.2 RC.
+- `byline-feed` declares `Tested up to: 7.2`. Verified against WordPress 7.2 final (2026-12-18): PHPUnit passes single-site and multisite, the editor panels render and save in 7.2's DataForm post sidebar, and RSS, Atom and JSON feeds carry every co-author. Earlier check: 7.2 Beta 1 (`7.2-beta1-64674`), PHPUnit and Playwright E2E.
 - CI adds WordPress trunk lanes for PHPUnit (PHP 8.3) and Playwright E2E, so upcoming-release breakage shows up before a release lands.
 
 ### Security
