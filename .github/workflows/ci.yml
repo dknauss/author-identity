@@ -52,7 +52,7 @@ jobs:
           - php: '8.3'
             wp: 'latest'
             multisite: '1'
-          # Upcoming release (WordPress trunk, currently 7.2 beta)
+          # Upcoming release (WordPress trunk, currently 7.3 alpha)
           - php: '8.3'
             wp: 'trunk'
 
@@ -441,7 +441,7 @@ jobs:
           # Latest stable WordPress, wp-env's default.
           - wp: 'latest'
             core: ''
-          # Upcoming release (WordPress trunk, currently 7.2 beta).
+          # Upcoming release (WordPress trunk, currently 7.3 alpha).
           - wp: 'trunk'
             core: 'WordPress/WordPress#master'
 
