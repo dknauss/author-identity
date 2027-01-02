@@ -19,20 +19,39 @@ When cutting a release:
 
 ## Unreleased
 
-- Added: co-authors now reach Mastodon even alongside The SEO Framework or the ActivityPub plugin. Both print one `fediverse:creator` tag for the post author or a site fallback, and Mastodon reads only the first tag on a page. TSF prints before Byline Feed, so its single author won. Byline Feed now removes their tag, as it already did Jetpack's, in `organization` mode and whenever it prints handles of its own. TSF's `rel=me` links stay.
-- Added: fediverse handles for authors who typed none in Byline Feed. With the new "Credit on shared links" setting on Automatic (the default), Byline Feed uses the handle from The SEO Framework's "Fediverse profile" field, or else the author's local ActivityPub handle when the ActivityPub plugin lets this site credit it. A typed handle still wins. "Only the handle above" and "Do not credit me" opt out (`byline_feed_fediverse_source`; filter `byline_feed_derived_fediverse_handle`).
-- Added: a "Fediverse handle" field for guest authors with no user account, on Co-Authors Plus guest authors and PublishPress Authors guest authors.
-- CI: a new integration lane runs the suite against The SEO Framework.
+## 0.1.1 - 2027-01-01
 
-- Changed: byline-feed now requires PHP 8.1 or newer (was 7.4) and WordPress 6.4 or newer (was 6.0). PHP 7.4 and 8.0 are end-of-life, and CI no longer tests them or WordPress 6.0.
-- Fixed: in the block editor, the Attribution choice made in the sidebar no longer reverts on save. The classic Attribution box is now classic-editor only; the block editor was posting its stale value after the REST save.
+### Added
+
+- Co-authors now reach Mastodon even alongside The SEO Framework or the ActivityPub plugin. Both print one `fediverse:creator` tag for the post author or a site fallback, and Mastodon reads only the first tag on a page. TSF prints before Byline Feed, so its single author won. Byline Feed now removes their tag, as it already did Jetpack's, in `organization` mode and whenever it prints handles of its own. TSF's `rel=me` links stay.
+- Fediverse handles for authors who typed none in Byline Feed. With the new "Credit on shared links" setting on Automatic (the default), Byline Feed uses the handle from The SEO Framework's "Fediverse profile" field, or else the author's local ActivityPub handle when the ActivityPub plugin lets this site credit it. A typed handle still wins. "Only the handle above" and "Do not credit me" opt out (`byline_feed_fediverse_source`; filter `byline_feed_derived_fediverse_handle`).
+- A "Fediverse handle" field for guest authors with no user account, on Co-Authors Plus guest authors and PublishPress Authors guest authors.
+
+### Changed
+
+- byline-feed now requires PHP 8.1 or newer (was 7.4) and WordPress 6.4 or newer (was 6.0). PHP 7.4 and 8.0 are end-of-life, and CI no longer tests them or WordPress 6.0.
+- `byline-feed` declares `Tested up to: 7.2`. Verified against WordPress 7.2 final (2026-12-18): PHPUnit passes single-site and multisite, the editor panels render and save in 7.2's DataForm post sidebar, and RSS, Atom and JSON feeds carry every co-author. Earlier check: 7.2 Beta 1 (`7.2-beta1-64674`), PHPUnit and Playwright E2E.
+
+### Fixed
+
+- In the block editor, the Attribution choice made in the sidebar no longer reverts on save. The classic Attribution box is now classic-editor only; the block editor was posting its stale value after the REST save.
+
+### Security
+
+- Dev dependencies: npm overrides raised to patched releases of `adm-zip`, `body-parser`, `brace-expansion`, `js-yaml`, `katex`, `markdown-it`, `qs`, `serialize-javascript` and `smol-toml`, which clears every high-severity `npm audit` finding. `smol-toml` is forced past the `~1.7.0` pin that `@wordpress/scripts` 37 carries through `markdownlint-cli`.
+
+### Docs
+
+- The Playground deep links in `playground/output-demo/README.md` pointed at the `codex/playground-assets` branch, which no longer exists, so all seven returned a 404 blueprint. They now load `output-demo.blueprint.json` from `main`, like the README CTA. Removed `playground/bin/publish-output-demo.sh`, which only published to that branch.
+
+### Development
+
+- CI: a new integration lane runs the suite against The SEO Framework.
 - Build: `@wordpress/scripts` 36.1.0. Editor panel bundles are now `build/<panel>.js` and `build/<panel>.asset.php` (previously `<panel>.tsx.js`); the plugin enqueues the new names.
 - CI runs on every pull request to `main`, so required checks always report.
 - Dev: `@wordpress/env` 12.0.0 (brings `simple-git` 4.0.2, a security update). The postinstall patch still applies.
-- Docs: the Playground deep links in `playground/output-demo/README.md` pointed at the `codex/playground-assets` branch, which no longer exists, so all seven returned a 404 blueprint. They now load `output-demo.blueprint.json` from `main`, like the README CTA. Removed `playground/bin/publish-output-demo.sh`, which only published to that branch.
 - CI: a new `Playground demo` workflow boots the public output-demo blueprint and checks each route for its Byline output (fediverse:creator, JSON-LD, the three feeds, both denial demos, `ai.txt`). It runs on `playground/` changes and weekly. It waits for the Playground CLI to print `Ready!` before checking. The CLI starts answering requests while the blueprint is still running, so an earlier check saw the stock "Hello world!" post without the plugin's head tags. That looked like a first-view bug in the demo (#88), but the plugin and demo were fine: the request simply came before setup finished.
 - Dev: scoped the `brace-expansion` override to the 2.x line and dropped the `markdownlint-cli` → `minimatch` 3.x override. Both forced old versions onto packages that need newer ones, which crashed `wp-scripts lint-js` and `markdownlint`.
-- Security (dev dependencies): npm overrides raised to patched releases of `adm-zip`, `body-parser`, `brace-expansion`, `js-yaml`, `katex`, `markdown-it`, `qs`, `serialize-javascript` and `smol-toml`, which clears every high-severity `npm audit` finding. `smol-toml` is forced past the `~1.7.0` pin that `@wordpress/scripts` 37 carries through `markdownlint-cli`. Still open, with no patched release in the majors in use: `deepmerge` (low), `glob` and `minimatch` (moderate).
 
 ## 0.1.0 - 2026-10-22
 
@@ -45,7 +64,7 @@ First stable release of Byline Feed. It includes everything shipped in the relea
 
 ### Changed
 
-- `byline-feed` declares `Tested up to: 7.2`. Verified against WordPress 7.2 final (2026-12-18): PHPUnit passes single-site and multisite, the editor panels render and save in 7.2's DataForm post sidebar, and RSS, Atom and JSON feeds carry every co-author. Earlier check: 7.2 Beta 1 (`7.2-beta1-64674`), PHPUnit and Playwright E2E.
+- `byline-feed` verified against WordPress 7.2 Beta 1 (`7.2-beta1-64674`): PHPUnit and the Playwright E2E suite pass, and the editor panels render and save in 7.2's new DataForm post sidebar. The `Tested up to: 7.2` bump waits for 7.2 RC.
 - CI adds WordPress trunk lanes for PHPUnit (PHP 8.3) and Playwright E2E, so upcoming-release breakage shows up before a release lands.
 
 ### Security

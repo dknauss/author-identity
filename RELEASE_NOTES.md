@@ -44,6 +44,36 @@ Release notes complement, but do not replace:
 - the dated version entries in `CHANGELOG.md`
 
 
+## Draft: 0.1.1
+
+### Summary
+
+Byline Feed 0.1.1 credits every co-author in fediverse link previews and fixes an Attribution choice that could revert in the block editor. **It now requires PHP 8.1 and WordPress 6.4 or newer.**
+
+### Changed
+
+- PHP 8.1 or newer (was 7.4) and WordPress 6.4 or newer (was 6.0) are required. Tested up to WordPress 7.2.
+
+### Fixed
+
+- In the block editor, an Attribution choice made in the sidebar no longer reverts on save.
+
+### Added
+
+- Every co-author gets a `fediverse:creator` tag alongside The SEO Framework or the ActivityPub plugin. Their single-author tag gives way to Byline Feed's.
+- Authors who typed no fediverse handle now get one from The SEO Framework's "Fediverse profile" field or their ActivityPub profile on the site. This is on by default. The new "Credit on shared links" profile setting can limit credit to the typed handle, or turn it off.
+- Guest authors in Co-Authors Plus and PublishPress Authors have a fediverse handle field.
+
+### Links
+
+- Playground demo: https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fdknauss%2Fauthor-identity%2Fmain%2Fplayground%2Foutput-demo.blueprint.json&url=%2F%3Fp%3D1&mode=browser-full-screen&login=no
+- Issues and feedback: https://github.com/dknauss/author-identity/issues
+- Attached checksum: `byline-feed-0.1.1.zip.sha256`
+
+### AI assistance note
+
+> Portions of this release were developed with AI coding assistance (Claude). Repository ownership, review, and merge accountability remain with the human maintainer.
+
 ## Draft: 0.1.0
 
 ### Summary

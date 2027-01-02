@@ -10,7 +10,7 @@ docs disagree with this file, this file wins and the local doc gets fixed.
 
 | Repository | What it is | Current release | Default branch | Local planning |
 |------------|------------|-----------------|----------------|----------------|
-| [dknauss/author-identity](https://github.com/dknauss/author-identity) | Research docs plus the **Byline Feed** plugin: one normalized author contract feeding RSS2/Atom/JSON Feed, JSON-LD, `fediverse:creator`, author meta tags, and AI-consent signals | Byline Feed [`0.1.0`](https://github.com/dknauss/author-identity/releases/tag/v0.1.0) (2026-10-22) | `main` | [`.planning/`](./) (this folder) |
+| [dknauss/author-identity](https://github.com/dknauss/author-identity) | Research docs plus the **Byline Feed** plugin: one normalized author contract feeding RSS2/Atom/JSON Feed, JSON-LD, `fediverse:creator`, author meta tags, and AI-consent signals | Byline Feed [`0.1.1`](https://github.com/dknauss/author-identity/releases/tag/v0.1.1) (2027-01-01) | `main` | [`.planning/`](./) (this folder) |
 | [dknauss/authorship](https://github.com/dknauss/authorship) | Fork of Human Made's **Authorship** plugin: multi-author and guest-author attribution as the data source | `0.3.0-alpha` | `develop` | [`authorship/.planning/`](https://github.com/dknauss/authorship/tree/develop/.planning) |
 | [dknauss/byline](https://github.com/dknauss/byline) | Mirror of the **Byline** feed specification ([bylinespec.org](https://bylinespec.org)), upstream at `tgodier/byline` | Spec 1.0 (draft) | `main` | none; spec questions are tracked here |
 
@@ -41,10 +41,13 @@ Authorship (data: who is attributed)          Byline spec (vocabulary)
    (verification [#70](https://github.com/dknauss/author-identity/issues/70),
    spec alignment [#71](https://github.com/dknauss/author-identity/issues/71),
    release [#72](https://github.com/dknauss/author-identity/issues/72)).
-2. **Authorship 0.3.x / 0.4.0** — active. Phase 05 (interoperability and
+2. **Byline Feed 0.1.1** — maintenance release of work already on `main`:
+   co-author fediverse credit, the block-editor Attribution fix, and the
+   PHP 8.1 / WordPress 6.4 minimums. Does not wait for Authorship.
+3. **Authorship 0.3.x / 0.4.0** — active. Phase 05 (interoperability and
    primary-author compatibility) is planned in
    `authorship/.planning/phases/05-interoperability-and-compatibility-hardening-authorship/`.
-3. **Byline Feed 0.2.0** — after Authorship: Molongui adapter, feed handling
+4. **Byline Feed 0.2.0** — after Authorship: Molongui adapter, feed handling
    of `organization` author mode, and spec changes deferred from 0.1.0.
 
 ## Tracking conventions
@@ -58,6 +61,9 @@ Authorship (data: who is attributed)          Byline spec (vocabulary)
 
 ## Status log
 
+- 2027-01-01: Byline Feed 0.1.1 prepared from `main`; merging its PR publishes
+  the release. Then move the Playground blueprint's pinned zip from v0.1.0 to
+  v0.1.1. Counterparts: none needed.
 - 2026-11-17: author-identity#92 credits every co-author in fediverse
   previews: Byline Feed's per-author `fediverse:creator` tags now replace
   TSF's and ActivityPub's single-author tag, handles fall back to TSF's field
