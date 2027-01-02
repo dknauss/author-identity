@@ -11,7 +11,7 @@ Purpose:
 - keep the admin-only AI consent audit trail out of public output while documenting where to inspect it locally
 
 What it installs:
-- `byline-feed` from the pinned release ZIP (currently v0.1.0), fetched through the Playground CORS proxy
+- `byline-feed` from the pinned release ZIP (currently v0.1.1), fetched through the Playground CORS proxy
 - a small mu-plugin that injects deterministic authors and rights fixtures
 - no third-party multi-author plugin dependencies
 

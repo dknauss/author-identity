@@ -61,9 +61,10 @@ Authorship (data: who is attributed)          Byline spec (vocabulary)
 
 ## Status log
 
-- 2027-01-01: Byline Feed 0.1.1 prepared from `main`; merging its PR publishes
-  the release. Then move the Playground blueprint's pinned zip from v0.1.0 to
-  v0.1.1. Counterparts: none needed.
+- 2027-01-01: Byline Feed 0.1.1 released
+  ([v0.1.1](https://github.com/dknauss/author-identity/releases/tag/v0.1.1),
+  from author-identity#107). The Playground demo now installs the v0.1.1 zip.
+  Counterparts: none needed.
 - 2026-11-17: author-identity#92 credits every co-author in fediverse
   previews: Byline Feed's per-author `fediverse:creator` tags now replace
   TSF's and ActivityPub's single-author tag, handles fall back to TSF's field
