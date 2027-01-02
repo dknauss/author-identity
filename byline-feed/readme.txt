@@ -96,10 +96,20 @@ Content Perspective is an editorial field that communicates the intent behind a 
 
 == Upgrade Notice ==
 
+= 0.1.1 =
+Requires PHP 8.1 and WordPress 6.4 or newer. Fixes the Attribution choice reverting in the block editor and credits every co-author in fediverse previews. Handles from The SEO Framework or ActivityPub are now used automatically; authors can opt out in their profile.
+
 = 0.1.0 =
 First stable release. JSON Feed gains spec-shaped Byline keys alongside the existing ones; JSON-LD output is hardened against markup in author names.
 
 == Changelog ==
+
+= 0.1.1 =
+* Now requires PHP 8.1 or newer (was 7.4) and WordPress 6.4 or newer (was 6.0). Tested up to WordPress 7.2.
+* Fixed: an Attribution choice made in the block editor sidebar no longer reverts on save.
+* Every co-author is now credited in `fediverse:creator` tags when The SEO Framework or the ActivityPub plugin is active. Their single-author tag gives way to Byline Feed's.
+* Authors who typed no fediverse handle now get one from The SEO Framework's Fediverse profile field or their ActivityPub profile on this site. The new "Credit on shared links" profile setting can limit this to the typed handle, or turn credit off.
+* Guest authors in Co-Authors Plus and PublishPress Authors have a fediverse handle field.
 
 = 0.1.0 =
 * First stable release. Everything from the release candidates, plus the changes below.

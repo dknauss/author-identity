@@ -142,7 +142,7 @@ The public `Try in Playground` CTA targets the blueprint at `playground/output-d
 
 ## Current release
 
-- Stable: [Byline Feed 0.1.0](https://github.com/dknauss/author-identity/releases/tag/v0.1.0)
+- Stable: [Byline Feed 0.1.1](https://github.com/dknauss/author-identity/releases/tag/v0.1.1)
 - Spec alignment decisions: [docs/planning/spec-alignment-0.1.0.md](docs/planning/spec-alignment-0.1.0.md)
 - Feedback: [issues](https://github.com/dknauss/author-identity/issues)
 
